@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Videos and media
+*.mp4
+*.avi
+*.mov
+*.flv
+*.wmv
+*.webm
+
+# Datasets (too large)
+datasets/sample/images/
+datasets/sample/ground_truth/
+datasets/sample/Shanghaitech/
+datasets/sample/videos/
+
+# Output files
+output.mp4
+output.jpg
+result.mp4
+result.jpg
+
+# System
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+training_log.csv

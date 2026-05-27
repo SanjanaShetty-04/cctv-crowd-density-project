@@ -29,10 +29,7 @@ cd crowd
 pip install -r requirements.txt
 ```
 
-3. Set up datasets:
-```bash
-python download_dataset.py --dataset sample
-```
+3. (Optional) Prepare your own training data in `datasets/sample/images/` and `datasets/sample/ground_truth/`
 
 ## Quick Start
 
@@ -120,39 +117,32 @@ optional arguments:
                        Process every Nth frame
 ```
 
-## Dataset Setup
+## Model Information
 
-### Using Your Own Data
+**CSRNet.pth**: Pre-trained on ShanghaiTech dataset and fine-tuned on custom crowd data. Ready to use for inference.
 
-1. Create a dataset directory:
+## Usage
+
+### Process Videos or Images
+
+Place your input files anywhere and run:
+
 ```bash
-python download_dataset.py --dataset sample
+python crowd_density_estimation.py --input path/to/your/video.mp4 --output output.mp4
+python crowd_density_estimation.py --input path/to/image.jpg --output output.jpg
 ```
 
-2. Add your surveillance footage:
-   - Place videos in `datasets/sample/videos/`
-   - Place images in `datasets/sample/images/`
+### With GPU (if available)
 
-3. Process your data:
 ```bash
-python crowd_density_estimation.py --input datasets/sample/videos/your_video.mp4
+python crowd_density_estimation.py --input video.mp4 --device cuda --output output.mp4
 ```
 
-### Public Datasets
+### Frame Skipping for Faster Processing
 
-For training models, you can use these popular datasets:
-
-1. **ShanghaiTech Dataset**
-   - Download from: https://github.com/desenzhou/ShanghaiTechDataset
-   - Setup: `python download_dataset.py --dataset shanghaitech`
-
-2. **UCF_CC_50 Dataset**
-   - Download from: https://www.crcv.ucf.edu/data/ucf-cc-50/
-   - Setup: `python download_dataset.py --dataset ucf_cc_50`
-
-3. **WorldExpo'10 Dataset**
-   - Available for research purposes
-   - Contact dataset authors for access
+```bash
+python crowd_density_estimation.py --input video.mp4 --output result.mp4 --frame-skip 5
+```
 
 ## Model Architecture
 
@@ -178,25 +168,38 @@ The system generates:
 - **Count**: Estimated number of people in the frame
 - **Statistics**: For videos, provides average, min, max counts
 
+## Training on Custom Data
+
+To fine-tune CSRNet.pth on your own crowd counting dataset:
+
+1. **Prepare your data:**
+   - Place images in `datasets/sample/images/`
+   - Place ground truth .mat files in `datasets/sample/ground_truth/`
+   - MAT files should contain point annotations (head positions)
+
+2. **Run training:**
+```bash
+python train_model.py
+```
+
+3. **Fine-tuned model** will be saved to `models/CSRNet.pth` (overwrites the original)
+
 ## File Structure
 
 ```
 crowd/
-├── crowd_density_estimation.py  # Main estimation script
-├── video_utils.py               # Video processing utilities
-├── download_dataset.py          # Dataset setup script
-├── example_usage.py             # Usage examples
+├── crowd_density_estimation.py  # Main inference script
+├── csrnet_model.py              # CSRNet model architecture
+├── dataset.py                   # Dataset handler (for training)
+├── train_model.py               # Training script
+├── models/
+│   └── CSRNet.pth               # Pre-trained and fine-tuned model
+├── datasets/sample/
+│   ├── images/                  # Training images
+│   └── ground_truth/            # Ground truth annotations (.mat files)
 ├── requirements.txt             # Python dependencies
 └── README.md                    # This file
 ```
-## Training Your Own Model
-
-To train a model on your own data:
-
-1. Prepare annotated dataset (images + density maps or point annotations)
-2. Implement training script (see model architecture in `crowd_density_estimation.py`)
-3. Train using PyTorch
-4. Save model weights and use with `--model` parameter
 
 ## License
 

@@ -1,6 +1,6 @@
 # Quick Start Guide
 
-Get started with crowd density estimation in 5 minutes!
+Get started with crowd density estimation in 2 minutes!
 
 ## Step 1: Install Dependencies
 
@@ -8,95 +8,65 @@ Get started with crowd density estimation in 5 minutes!
 pip install -r requirements.txt
 ```
 
-## Step 2: Test the System
-
-Run the test script to verify everything is working:
+## Step 2: Process a Video
 
 ```bash
-python test_system.py
+python crowd_density_estimation.py --input your_video.mp4 --output result.mp4
 ```
 
-You should see all tests passing.
+The output will show crowd density heatmaps and estimated head count per frame.
 
-## Step 3: Prepare Your Data
-
-### Option A: Use Your Own Video
-
-1. Place your surveillance video in a directory (e.g., `my_video.mp4`)
-
-2. Run the estimation:
-```bash
-python crowd_density_estimation.py --input my_video.mp4 --output output.mp4
-```
-
-### Option B: Set Up Sample Dataset Structure
-
-```bash
-python download_dataset.py --dataset sample
-```
-
-Then add your videos to `datasets/sample/videos/`
-
-## Step 4: Process Your First Video
-
-```bash
-# Basic usage
-python crowd_density_estimation.py --input datasets/sample/videos/your_video.mp4 --output result.mp4
-
-# With GPU (if available)
-python crowd_density_estimation.py --input your_video.mp4 --output result.mp4 --device cuda
-
-# Process every 5th frame for faster processing
-python crowd_density_estimation.py --input your_video.mp4 --output result.mp4 --frame-skip 5
-```
-
-## Step 5: Process Images
+## Step 3: Process an Image
 
 ```bash
 python crowd_density_estimation.py --input image.jpg --output result.jpg
 ```
 
-## Step 6: Try Examples
+## Step 4: Use GPU for Faster Processing
 
 ```bash
-# Example 1: Process a single image
-python example_usage.py --example 1
-
-# Example 2: Process a video
-python example_usage.py --example 2
-
-# Example 3: Real-time processing (requires camera)
-python example_usage.py --example 3
-
-# Example 4: Batch process multiple videos
-python example_usage.py --example 4
+python crowd_density_estimation.py --input video.mp4 --device cuda --output result.mp4
 ```
 
-## Common Use Cases
+## Step 5: Process Every Nth Frame (for speed)
 
-### Real-time Monitoring
-
-```python
-from crowd_density_estimation import CrowdDensityEstimator
-import cv2
-
-estimator = CrowdDensityEstimator(device='cpu')
-cap = cv2.VideoCapture(0)  # Or RTSP URL
-
-while True:
-    ret, frame = cap.read()
-    count, density = estimator.estimate_density(frame)
-    vis = estimator.visualize_density(frame, density, count)
-    cv2.imshow('Crowd Density', vis)
-    if cv2.waitKey(1) & 0xFF == ord('q'):
-        break
+```bash
+python crowd_density_estimation.py --input video.mp4 --output result.mp4 --frame-skip 5
 ```
 
-### Batch Processing
+## Training on Your Own Data
 
-```python
-from crowd_density_estimation import CrowdDensityEstimator
-import os
+To improve accuracy on your specific crowd videos:
+
+### 1. Prepare Training Data
+
+- Create ground truth annotations as `.mat` files with head positions
+- Place images in `datasets/sample/images/`
+- Place `.mat` files in `datasets/sample/ground_truth/`
+- Name them as: `GT_IMG_1.mat`, `GT_IMG_2.mat`, etc.
+
+### 2. Run Training
+
+```bash
+python train_model.py
+```
+
+This fine-tunes CSRNet.pth on your data for 5 epochs.
+
+## Command Line Options
+
+```
+python crowd_density_estimation.py --input INPUT [--output OUTPUT]
+                                   [--model MODEL] [--device {cpu,cuda}]
+                                   [--frame-skip FRAME_SKIP]
+
+Arguments:
+  --input INPUT           Path to video or image (required)
+  --output OUTPUT         Path to output file (default: output.mp4/jpg)
+  --model MODEL           Path to model weights (default: models/CSRNet.pth)
+  --device {cpu,cuda}     Device to use (default: cpu)
+  --frame-skip N          Process every Nth frame (default: 1)
+```
 
 estimator = CrowdDensityEstimator(device='cpu')
 
