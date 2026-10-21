@@ -1,12 +1,14 @@
+
 # Python
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
 .Python
-env/
+.venv/
 venv/
 ENV/
+env/
 build/
 develop-eggs/
 dist/
@@ -38,22 +40,22 @@ wheels/
 *.wmv
 *.webm
 
-# Datasets (too large)
-datasets/sample/images/
-datasets/sample/ground_truth/
-datasets/sample/Shanghaitech/
-datasets/sample/videos/
+# Datasets
+datasets/
 
-# Output files
-output.mp4
-output.jpg
-result.mp4
-result.jpg
+# Generated outputs
+output*
+result*
+processed*
+*.log
+training_log.csv
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
 
 # System
 .DS_Store
 Thumbs.db
-
-# Logs
-*.log
-training_log.csv

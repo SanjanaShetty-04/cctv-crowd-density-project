@@ -79,8 +79,8 @@ def main():
 
     # Save fine-tuned model
     os.makedirs("models", exist_ok=True)
-    torch.save(model.state_dict(), "models/CSRNet.pth")
-    print("\nFine-tuned model saved to models/CSRNet.pth")
+    torch.save(model.state_dict(), "models/CSRNett.pth")
+    print("\nFine-tuned model saved to models/CSRNett.pth")
 
 
 if __name__ == "__main__":
