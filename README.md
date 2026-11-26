@@ -5,7 +5,6 @@ A Python-based system for estimating crowd density in surveillance videos using 
 ## Features
 
 - **Real-time Processing**: Process video streams in real-time
-- **Batch Processing**: Process multiple videos efficiently
 - **Density Visualization**: Visualize crowd density with heat maps
 - **Multiple Input Formats**: Supports images, videos, and camera streams
 - **Flexible Architecture**: Easy to extend and customize
